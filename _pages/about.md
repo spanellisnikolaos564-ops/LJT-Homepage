@@ -23,6 +23,7 @@ My research interests include:
   - PhD candidate at the HKUST NLP Group, advised by Professor Junxian He.
 - **B.Eng.**, Shanghai Jiao Tong University (2020 - 2024)
   - Graduated in June 2024.
+  - Advised by Professor Junxian He during my undergraduate studies.
 
 **Honors**
 
