@@ -1,0 +1,37 @@
+name: Build check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: true
+      - name: Install UglifyJS
+        run: npm install -g uglify-js
+      - name: Minify JS files
+        run: uglifyjs assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js
+      - name: Build with Jekyll
+        run: bundle exec jekyll build --baseurl "/LJT-Homepage"
+        env:
+          JEKYLL_ENV: production
+      - name: Check generated pages
+        run: |
+          find _site -name '*.html' | sort
+          echo '--- Homepage publication titles ---'
+          grep -o 'SynLogic[^<]*\|Perception Bottleneck[^<]*\|Universal Truthfulness Hyperplane[^<]*\|In-Context Sharpness[^<]*\|C-Eval[^<]*\|Composing Parameter-Efficient Modules[^<]*' _site/index.html
+          echo '--- Publications page entry count ---'
+          grep -c 'archive__item-title' _site/publications/index.html
+          echo '--- Publications page text ---'
+          sed -n '/<article/,/<\/article>/p' _site/publications/index.html | head -80
